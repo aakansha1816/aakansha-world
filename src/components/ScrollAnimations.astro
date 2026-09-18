@@ -33,7 +33,6 @@
   gsap.set('#navbar', { opacity: 0 });
   gsap.set('#hero-line-1', { y: 40, opacity: 0 });
   gsap.set('#hero-line-2', { y: 40, opacity: 0 });
-  gsap.set('#hero-image', { y: 60, opacity: 0 });
   gsap.set('#hero-links', { opacity: 0 });
 
   const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -41,28 +40,9 @@
     .to('#navbar', { opacity: 1, duration: 0.6, delay: 0.2 })
     .to('#hero-line-1', { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
     .to('#hero-line-2', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-    .to('#hero-image', { opacity: 1, y: 0, duration: 1 }, '-=0.6')
     .to('#hero-links', { opacity: 1, duration: 0.6 }, '-=0.4');
 
-  gsap.to('#hero-image', {
-    y: -80,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#home',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
-  });
-
   // --- About section ---
-  const silhouettePaths = document.querySelectorAll('.silhouette-path');
-  silhouettePaths.forEach((path) => {
-    const svgPath = path as SVGPathElement;
-    const length = svgPath.getTotalLength();
-    gsap.set(svgPath, { strokeDasharray: length, strokeDashoffset: length });
-  });
-
   gsap.set('#silhouette-svg', { opacity: 0 });
   gsap.set('#about-heading', { opacity: 0, y: 30 });
   gsap.set('#about-bio', { opacity: 0, y: 30 });
@@ -71,21 +51,6 @@
     opacity: 1,
     duration: 0.3,
     scrollTrigger: { trigger: '#about', start: 'top 80%' },
-  });
-
-  silhouettePaths.forEach((path) => {
-    const svgPath = path as SVGPathElement;
-    gsap.to(svgPath, {
-      strokeDashoffset: 0,
-      duration: 1.5,
-      ease: 'power2.inOut',
-      scrollTrigger: {
-        trigger: '#about',
-        start: 'top 70%',
-        end: 'top 20%',
-        scrub: true,
-      },
-    });
   });
 
   gsap.utils.toArray<HTMLElement>('.skill-item').forEach((item, i) => {

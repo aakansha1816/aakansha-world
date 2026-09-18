@@ -1,4 +1,15 @@
 ---
+// Hand-traced outline of Aakansha in the graduation photo, in that photo's own
+// pixel coordinates (1200 x 1599). Used as the clip path for the cut-out.
+const portraitOutline =
+  'M648,1029 L796,1029 L790,1046 L776,1066 L772,1092 L775,1120 L788,1141 ' +
+  'C800,1152 806,1163 803,1182 L807,1211 C821,1226 834,1236 841,1251 L849,1273 ' +
+  'C857,1286 861,1296 867,1306 C881,1321 899,1339 911,1353 C921,1369 928,1385 929,1401 ' +
+  'L930,1430 L928,1462 L925,1500 L922,1551 L920,1599 L500,1599 ' +
+  'L499,1551 L503,1521 L504,1491 L509,1461 L518,1429 L521,1401 ' +
+  'L526,1376 L538,1350 L550,1330 L562,1315 L590,1300 L628,1285 L638,1272 ' +
+  'L643,1250 L648,1200 L651,1150 L650,1100 L638,1080 L627,1062 L635,1045 Z';
+
 const skills = [
   { text: 'Brand Strategy', position: 'top-[12%] left-[5%] md:left-[8%]' },
   { text: 'Digital Marketing', position: 'top-[8%] right-[5%] md:right-[10%]' },
@@ -16,38 +27,51 @@ const skills = [
   <!-- Decorative skill map with silhouette -->
   <div class="relative mx-auto max-w-4xl">
     <div class="about-visual relative flex min-h-[520px] items-center justify-center md:min-h-[600px]">
-      <!-- Person silhouette (inline for GSAP path animation) -->
+      <!-- Cut-out photo: the graduation shot with its background clipped away.
+           Coordinates are in the original photo's pixel space (1200 x 1599). -->
       <svg
         id="silhouette-svg"
         class="relative z-10 h-[320px] w-auto opacity-0 md:h-[380px]"
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 260 380"
-        fill="none"
-        stroke="#f1e4c6"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        viewBox="495 1025 440 578"
+        role="img"
+        aria-labelledby="portrait-title"
       >
-        <path
-          class="silhouette-path"
-          d="M130 45 C130 45 155 40 160 60 C165 80 160 100 150 110 C145 116 138 120 130 122 C122 120 115 116 110 110 C100 100 95 80 100 60 C105 40 130 45 130 45 Z"
-        />
-        <path class="silhouette-path" d="M120 122 L120 145 M140 122 L140 145" />
-        <path
-          class="silhouette-path"
-          d="M120 145 C100 148 60 160 45 185 C35 200 30 230 30 260 L30 375 L230 375 L230 260 C230 230 225 200 215 185 C200 160 160 148 140 145"
+        <title id="portrait-title">Aakansha Babu in graduation cap and gown</title>
+        <defs>
+          <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
+            <path d={portraitOutline} />
+          </clipPath>
+          <linearGradient id="portrait-fade" x1="0" y1="1470" x2="0" y2="1599" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity="1" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="portrait-mask" maskUnits="userSpaceOnUse" x="495" y="1025" width="440" height="578">
+            <rect x="495" y="1025" width="440" height="445" fill="#fff" />
+            <rect x="495" y="1470" width="440" height="129" fill="url(#portrait-fade)" />
+          </mask>
+        </defs>
+        <image
+          href="/images/aakansha.jpeg"
+          x="0"
+          y="0"
+          width="1200"
+          height="1599"
+          clip-path="url(#portrait-clip)"
+          mask="url(#portrait-mask)"
         />
       </svg>
 
       <!-- Skill labels with arrows -->
       {skills.map((skill, i) => (
         <div
-          class={`skill-item absolute ${skill.position} opacity-0`}
+          class={`skill-item absolute flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2 ${skill.position} ${i % 2 === 0 ? 'md:flex-row-reverse' : ''} opacity-0`}
           data-index={i}
         >
-          <!-- Arrow SVG -->
+          <!-- Arrow SVG — tail sits on the photo side, head points outward at the
+               label. Stacks above the label on narrow phones so labels never collide. -->
           <svg
-            class={`arrow-svg mb-1 h-8 w-12 ${i % 2 === 0 ? 'scale-x-[-1]' : ''}`}
+            class={`arrow-svg h-8 w-12 shrink-0 ${i % 2 === 0 ? 'scale-x-[-1]' : ''}`}
             viewBox="0 0 60 40"
             fill="none"
             stroke="#1a0508"
@@ -57,12 +81,7 @@ const skills = [
             <path d="M5 30 C15 10 35 5 55 15" />
             <path d="M48 8 L55 15 L46 19" />
           </svg>
-          <!-- Text block lines -->
-          <div class="flex flex-col gap-1.5">
-            <div class="h-[2px] w-16 rounded bg-cream/70 md:w-24"></div>
-            <div class="h-[2px] w-12 rounded bg-cream/50 md:w-18"></div>
-          </div>
-          <span class="mt-2 block text-[10px] font-medium tracking-[0.2em] text-cream/60 uppercase md:text-xs">
+          <span class="block text-[10px] font-medium tracking-[0.2em] text-cream/60 uppercase md:text-xs">
             {skill.text}
           </span>
         </div>
