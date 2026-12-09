@@ -1,54 +1,115 @@
 ---
 // Hand-traced outline of Aakansha in the graduation photo, in that photo's own
-// pixel coordinates (1200 x 1599). Used as the clip path for the cut-out.
-const portraitOutline =
-  'M648,1029 L796,1029 L790,1046 L776,1066 L772,1092 L775,1120 L788,1141 ' +
-  'C800,1152 806,1163 803,1182 L807,1211 C821,1226 834,1236 841,1251 L849,1273 ' +
-  'C857,1286 861,1296 867,1306 C881,1321 899,1339 911,1353 C921,1369 928,1385 929,1401 ' +
-  'L930,1430 L928,1462 L925,1500 L922,1551 L920,1599 L500,1599 ' +
-  'L499,1551 L503,1521 L504,1491 L509,1461 L518,1429 L521,1401 ' +
-  'L526,1376 L538,1350 L550,1330 L562,1315 L590,1300 L628,1285 L638,1272 ' +
-  'L643,1250 L648,1200 L651,1150 L650,1100 L638,1080 L627,1062 L635,1045 Z';
-
-const skills = [
-  { text: 'Brand Strategy', position: 'top-[12%] left-[5%] md:left-[8%]' },
-  { text: 'Digital Marketing', position: 'top-[8%] right-[5%] md:right-[10%]' },
-  { text: 'Content Creation', position: 'top-[38%] left-0 md:left-[2%]' },
-  { text: 'Social Media', position: 'top-[35%] right-0 md:right-[4%]' },
-  { text: 'SEO & Analytics', position: 'top-[60%] left-[3%] md:left-[6%]' },
-  { text: 'Campaign Management', position: 'top-[58%] right-[2%] md:right-[6%]' },
+// pixel coordinates (1200 x 1599). [x, y, corner?] — corner points stay sharp
+// (mortarboard, bottom edge); everything else is smoothed into a curve.
+const outlinePoints: [number, number, boolean?][] = [
+  [652, 1029, true], [796, 1029, true],
+  [781, 1056], [772, 1082], [772, 1106], [781, 1126], [794, 1141], [806, 1156],
+  [814, 1170], [822, 1190], [829, 1208], [836, 1226], [844, 1245], [849, 1265],
+  [857, 1283], [860, 1298], [862, 1309], [887, 1335], [911, 1353], [924, 1377],
+  [926, 1402], [924, 1440], [928, 1480], [934, 1520], [938, 1560], [943, 1599, true],
+  [505, 1599, true], [503, 1586], [499, 1568], [497, 1550], [498, 1535],
+  [500, 1521], [503, 1510], [506, 1496], [504, 1478], [507, 1458], [511, 1441],
+  [518, 1427], [526, 1405], [532, 1378], [538, 1355], [544, 1338], [550, 1326],
+  [555, 1316], [563, 1303, true], [575, 1298], [588, 1291], [602, 1285], [616, 1281],
+  [625, 1271], [629, 1250], [634, 1205], [636, 1165],
+  [637, 1135], [638, 1110, true], [583, 1108, true],
 ];
+
+const smoothPath = (pts: [number, number, boolean?][]) => {
+  const n = pts.length;
+  const at = (i: number) => pts[(i + n) % n];
+  const tangents = pts.map(([x, y, corner], i) => {
+    const prev = at(i - 1);
+    const next = at(i + 1);
+    return corner
+      ? { inX: x - prev[0], inY: y - prev[1], outX: next[0] - x, outY: next[1] - y }
+      : {
+          inX: (next[0] - prev[0]) / 2, inY: (next[1] - prev[1]) / 2,
+          outX: (next[0] - prev[0]) / 2, outY: (next[1] - prev[1]) / 2,
+        };
+  });
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < n; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = at(i + 1);
+    const a = tangents[i];
+    const b = tangents[(i + 1) % n];
+    d += ` C${x1 + a.outX / 3},${y1 + a.outY / 3} ${x2 - b.inX / 3},${y2 - b.inY / 3} ${x2},${y2}`;
+  }
+  return d + ' Z';
+};
+
+const portraitOutline = smoothPath(outlinePoints);
+
+const view = { x: 485, y: 1015, w: 470, h: 588 };
+
+// Each label sits just off the outline at photo height y; x is the outline edge
+// it points at (left labels on even indices, right labels on odd). `phone`
+// overrides the spot below md, where the photo leaves less room at the sides:
+// the two lowest labels move up to where the outline is narrowest.
+const skills = [
+  { text: 'Brand Strategy', x: 585, y: 1105 },
+  { text: 'Digital Marketing', x: 790, y: 1040 },
+  { text: 'Content Creation', x: 634, y: 1205, phone: { x: 634, y: 1190 } },
+  { text: 'Social Media', x: 808, y: 1150 },
+  { text: 'Data & Analytics', x: 562, y: 1300, phone: { x: 630, y: 1268 } },
+  { text: 'Campaign Management', x: 862, y: 1265, phone: { x: 834, y: 1222 } },
+].map((s, i) => {
+  const left = i % 2 === 0;
+  const place = (x: number, y: number) => {
+    const xPct = ((x - view.x) / view.w) * 100;
+    return {
+      top: `${(((y - view.y) / view.h) * 100).toFixed(2)}%`,
+      offset: `${(left ? 100 - xPct : xPct).toFixed(2)}%`,
+    };
+  };
+  const wide = place(s.x, s.y);
+  const phone = s.phone ? place(s.phone.x, s.phone.y) : wide;
+  const style = `--top:${wide.top};--edge:${wide.offset};--top-phone:${phone.top};--edge-phone:${phone.offset}`;
+  return { ...s, left, style };
+});
 ---
 
 <section
   id="about"
-  class="relative min-h-screen overflow-hidden bg-burgundy px-6 py-24 md:px-10 lg:px-16"
+  class="relative min-h-screen overflow-hidden bg-sand px-6 py-24 md:px-10 lg:px-16 xl:flex xl:items-center"
 >
-  <!-- Decorative skill map with silhouette -->
-  <div class="relative mx-auto max-w-4xl">
-    <div class="about-visual relative flex min-h-[520px] items-center justify-center md:min-h-[600px]">
+  <!-- Stacked on small screens; from xl the photo sits left and the copy right,
+       vertically centred on the same row. -->
+  <div
+    class="relative mx-auto w-full max-w-4xl xl:grid xl:max-w-[96rem] xl:grid-cols-[1.25fr_1fr] xl:items-center xl:gap-16"
+  >
+    <div
+      id="about-visual"
+      class="about-visual relative flex items-center justify-center md:min-h-[600px] xl:min-h-[680px]"
+    >
       <!-- Cut-out photo: the graduation shot with its background clipped away.
            Coordinates are in the original photo's pixel space (1200 x 1599). -->
+      <div
+        id="about-photo"
+        class="relative h-[300px] md:h-[380px] xl:h-[440px] 2xl:h-[520px] min-[1800px]:h-[600px]"
+      >
       <svg
         id="silhouette-svg"
-        class="relative z-10 h-[320px] w-auto opacity-0 md:h-[380px]"
+        class="relative z-10 block h-full w-auto opacity-0"
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="495 1025 440 578"
+        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         role="img"
         aria-labelledby="portrait-title"
       >
         <title id="portrait-title">Aakansha Babu in graduation cap and gown</title>
         <defs>
-          <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
-            <path d={portraitOutline} />
-          </clipPath>
           <linearGradient id="portrait-fade" x1="0" y1="1470" x2="0" y2="1599" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#fff" stop-opacity="1" />
             <stop offset="1" stop-color="#fff" stop-opacity="0" />
           </linearGradient>
-          <mask id="portrait-mask" maskUnits="userSpaceOnUse" x="495" y="1025" width="440" height="578">
-            <rect x="495" y="1025" width="440" height="445" fill="#fff" />
-            <rect x="495" y="1470" width="440" height="129" fill="url(#portrait-fade)" />
+          <filter id="portrait-feather" filterUnits="userSpaceOnUse" x="470" y="1000" width="490" height="640">
+            <feMorphology operator="erode" radius="2" />
+            <feGaussianBlur stdDeviation="1.6" />
+          </filter>
+          <mask id="portrait-mask" maskUnits="userSpaceOnUse" x="470" y="1000" width="490" height="640">
+            <path d={portraitOutline} fill="url(#portrait-fade)" filter="url(#portrait-feather)" />
           </mask>
         </defs>
         <image
@@ -57,57 +118,108 @@ const skills = [
           y="0"
           width="1200"
           height="1599"
-          clip-path="url(#portrait-clip)"
           mask="url(#portrait-mask)"
         />
       </svg>
 
-      <!-- Skill labels with arrows -->
-      {skills.map((skill, i) => (
+      <!-- Skill labels with arrows, pinned against the photo box so they track the
+           outline at every size (see .skill-pin below). The zero-height wrapper
+           centres each label on its anchor line without a transform, since GSAP
+           animates x on .skill-item. -->
+      {skills.map((skill) => (
+        <div class={`skill-pin ${skill.left ? 'is-left' : 'is-right'}`} style={skill.style}>
         <div
-          class={`skill-item absolute flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2 ${skill.position} ${i % 2 === 0 ? 'md:flex-row-reverse' : ''} opacity-0`}
-          data-index={i}
+          class={`skill-item flex items-center gap-2 opacity-0 ${skill.left ? 'flex-row-reverse text-right md:text-left' : ''}`}
         >
-          <!-- Arrow SVG — tail sits on the photo side, head points outward at the
-               label. Stacks above the label on narrow phones so labels never collide. -->
+          <!-- Arrow SVG — the tail sits on the photo side and the head points out
+               at the label. -->
           <svg
-            class={`arrow-svg h-8 w-12 shrink-0 ${i % 2 === 0 ? 'scale-x-[-1]' : ''}`}
+            class={`arrow-svg h-5 w-7 shrink-0 md:h-8 md:w-12 xl:h-9 xl:w-14 ${skill.left ? 'scale-x-[-1]' : ''}`}
             viewBox="0 0 60 40"
             fill="none"
-            stroke="#1a0508"
+            stroke="#632024"
             stroke-width="2.5"
             stroke-linecap="round"
           >
             <path d="M5 30 C15 10 35 5 55 15" />
             <path d="M48 8 L55 15 L46 19" />
           </svg>
-          <span class="block text-[10px] font-medium tracking-[0.2em] text-cream/60 uppercase md:text-xs">
+          <span class="skill-text block text-[10px] leading-snug font-medium tracking-[0.14em] text-coffee uppercase md:text-xs md:tracking-[0.2em] xl:text-sm">
             {skill.text}
           </span>
         </div>
+        </div>
       ))}
+      </div>
     </div>
 
-    <!-- ABOUT heading -->
-    <h2
-      id="about-heading"
-      class="mt-4 text-center font-heading text-5xl font-black tracking-tight text-cream opacity-0 md:text-7xl"
-    >
-      ABOUT
-    </h2>
+    <div>
+      <!-- ABOUT heading -->
+      <h2
+        id="about-heading"
+        class="mt-8 text-center font-heading text-5xl font-black tracking-tight text-ink opacity-0 md:mt-4 md:text-7xl xl:mt-0 xl:text-left xl:text-8xl"
+      >
+        ABOUT
+      </h2>
 
-    <!-- Bio content -->
-    <div id="about-bio" class="mx-auto mt-12 max-w-2xl space-y-6 text-center opacity-0">
-      <p class="text-base leading-relaxed text-cream/80 md:text-lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. A passionate marketing
-        graduate with a keen eye for brand storytelling and data-driven strategies.
-      </p>
-      <p class="text-base leading-relaxed text-cream/80 md:text-lg">
-        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-        aliquip ex ea commodo consequat. Experienced in crafting campaigns that
-        resonate, building communities, and turning insights into impact.
-      </p>
+      <!-- Bio content -->
+      <div
+        id="about-bio"
+        class="mx-auto mt-12 max-w-2xl space-y-6 text-center opacity-0 xl:mx-0 xl:mt-10 xl:text-left"
+      >
+        <p class="text-base leading-relaxed text-ink/80 md:text-lg xl:text-xl">
+          Hi, I&rsquo;m Aakansha. I&rsquo;m a marketer who still gets a little thrill
+          when a half-formed idea turns into something people actually stop scrolling
+          for. I studied visual communication in Chennai, then came to the UK for an
+          MSc in Marketing at the University of Liverpool.
+        </p>
+        <p class="text-base leading-relaxed text-ink/80 md:text-lg xl:text-xl">
+          Most recently I led social for an AI startup in Liverpool, across LinkedIn,
+          Instagram, YouTube and TikTok. Before that I made content for another AI
+          startup in Manchester, where one post quietly ran off to 300,000+
+          impressions, and spent two years back home juggling 40+ client accounts.
+        </p>
+        <p class="text-base leading-relaxed text-ink/80 md:text-lg xl:text-xl">
+          I like work that reads well <em>and</em> performs well &mdash; and
+          I&rsquo;m looking for my next thing.
+        </p>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* Anchored to the photo box: --edge is the distance from the photo's opposite
+     side to the outline point being labelled, --top the label's height. Phones
+     read the -phone variants and wrap labels to two lines. */
+  .skill-pin {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    height: 0;
+    width: max-content;
+    max-width: 7rem;
+    top: var(--top-phone);
+  }
+  .skill-pin.is-left {
+    right: calc(var(--edge-phone) + 8px);
+  }
+  .skill-pin.is-right {
+    left: calc(var(--edge-phone) + 8px);
+  }
+
+  @media (min-width: 768px) {
+    .skill-pin {
+      max-width: none;
+      white-space: nowrap;
+      top: var(--top);
+    }
+    .skill-pin.is-left {
+      right: calc(var(--edge) + 8px);
+    }
+    .skill-pin.is-right {
+      left: calc(var(--edge) + 8px);
+    }
+  }
+</style>

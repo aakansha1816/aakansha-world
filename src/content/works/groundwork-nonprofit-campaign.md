@@ -2,7 +2,7 @@
 title: "Groundwork Fundraising Campaign"
 category: "Non-Profit Marketing"
 description: "Designed and executed a year-end fundraising campaign for an environmental non-profit, exceeding the donation target by 40%."
-color: "bg-olive/20"
+color: "bg-tan/60"
 ---
 
 ## The Brief

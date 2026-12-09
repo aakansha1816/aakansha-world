@@ -12,11 +12,11 @@ const posts = allPosts.sort((a, b) => {
 
 <section
   id="blogs"
-  class="relative overflow-hidden bg-burgundy px-6 py-24 md:px-10 lg:px-16"
+  class="relative overflow-hidden bg-sand px-6 py-24 md:px-10 lg:px-16"
 >
   <div class="mx-auto max-w-6xl">
     <h2
-      class="blogs-heading font-heading text-5xl font-black tracking-tight text-cream opacity-0 md:text-7xl lg:text-8xl"
+      class="blogs-heading font-heading text-5xl font-black tracking-tight text-ink opacity-0 md:text-7xl lg:text-8xl"
     >
       BLOGS
     </h2>
@@ -28,19 +28,19 @@ const posts = allPosts.sort((a, b) => {
           class="blog-card group cursor-pointer opacity-0 block"
           data-index={i}
         >
-          <time class="text-[10px] font-medium tracking-[0.3em] text-cream/40 uppercase md:text-xs">
+          <time class="text-[10px] font-medium tracking-[0.3em] text-coffee/80 uppercase md:text-xs">
             {post.data.date}
           </time>
 
-          <h3 class="mt-3 font-heading text-xl font-bold leading-snug text-cream transition-colors group-hover:text-cream/80 md:text-2xl">
+          <h3 class="mt-3 font-heading text-xl font-bold leading-snug text-ink transition-colors group-hover:text-ink/80 md:text-2xl">
             {post.data.title}
           </h3>
 
-          <p class="mt-4 text-sm leading-relaxed text-cream/60">
+          <p class="mt-4 text-sm leading-relaxed text-coffee">
             {post.data.excerpt}
           </p>
 
-          <div class="mt-6 inline-flex items-center gap-2 border-b border-cream/20 pb-1 text-xs font-medium tracking-[0.2em] text-cream/50 uppercase transition-colors group-hover:border-cream/50 group-hover:text-cream/80">
+          <div class="mt-6 inline-flex items-center gap-2 border-b border-ink/20 pb-1 text-xs font-medium tracking-[0.2em] text-coffee uppercase transition-colors group-hover:border-ink/50 group-hover:text-ink/80">
             <span>Read More</span>
             <svg class="h-3 w-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5">
               <path d="M1 6h10M7 2l4 4-4 4"/>

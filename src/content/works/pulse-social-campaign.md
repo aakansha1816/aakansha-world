@@ -2,7 +2,7 @@
 title: "Pulse Social Campaign"
 category: "Social Media"
 description: "Designed and executed a multi-platform social campaign that increased engagement by 240% and drove 15K new followers in eight weeks."
-color: "bg-cream/10"
+color: "bg-coffee/15"
 ---
 
 ## The Brief

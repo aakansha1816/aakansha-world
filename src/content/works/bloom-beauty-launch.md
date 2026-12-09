@@ -2,7 +2,7 @@
 title: "Bloom Beauty Launch"
 category: "Integrated Campaign"
 description: "End-to-end launch campaign for a clean beauty brand, spanning PR, influencer seeding, retail activations, and a viral unboxing experience."
-color: "bg-cream/10"
+color: "bg-mortuum/10"
 ---
 
 ## The Brief

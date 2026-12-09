@@ -2,7 +2,7 @@
 title: "Atlas Travel Rebrand"
 category: "Brand Strategy"
 description: "Repositioned a legacy travel agency for the digital-first traveller, from visual identity overhaul to a content-led acquisition strategy."
-color: "bg-burgundy-light/40"
+color: "bg-slate/30"
 ---
 
 ## The Challenge

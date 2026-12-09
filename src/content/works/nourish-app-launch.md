@@ -2,7 +2,7 @@
 title: "Nourish App Launch"
 category: "Digital Marketing"
 description: "Orchestrated the digital launch strategy for a health-tech startup, spanning paid media, influencer partnerships, and email nurture sequences."
-color: "bg-burgundy-light/40"
+color: "bg-tan/45"
 ---
 
 ## The Challenge

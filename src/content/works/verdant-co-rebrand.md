@@ -2,7 +2,7 @@
 title: "Verdant Co. Rebrand"
 category: "Brand Strategy"
 description: "Led the complete brand overhaul for an emerging sustainable fashion label, including visual identity, tone of voice, and go-to-market positioning."
-color: "bg-olive/20"
+color: "bg-slate/20"
 ---
 
 ## The Challenge

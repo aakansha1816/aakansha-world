@@ -18,18 +18,18 @@ const contactHref = solid ? '/#contact' : '#contact';
 <header
   id="navbar"
   class:list={[
-    'fixed top-0 left-0 z-50 w-full px-6 transition-all duration-300 md:px-10 lg:px-16',
+    'fixed top-0 left-0 z-50 w-full px-6 transition-all duration-200 md:px-10 lg:px-16',
     solid ? 'py-3 opacity-100' : 'py-5 opacity-0',
   ]}
   data-solid={solid ? 'true' : 'false'}
-  style={solid ? 'background-color:rgba(86,10,23,0.92);backdrop-filter:blur(12px);box-shadow:0 1px 12px rgba(0,0,0,0.25)' : ''}
+  style={solid ? 'background-color:rgba(222, 203, 173, 0.95);backdrop-filter:blur(12px);box-shadow:0 1px 12px rgba(37, 52, 79, 0.12)' : ''}
 >
   <nav class="flex items-center justify-between" aria-label="Main navigation">
     <a
       href={homeHref}
-      class="font-heading text-xl font-bold tracking-wide text-cream"
+      class="font-heading text-xl font-bold tracking-wide text-ink"
     >
-      AB.
+      AB<span class="text-gold">.</span>
     </a>
 
     <ul class="hidden gap-8 md:flex lg:gap-12" role="list">
@@ -37,7 +37,7 @@ const contactHref = solid ? '/#contact' : '#contact';
         <li>
           <a
             href={link.href}
-            class="text-xs font-medium tracking-[0.25em] text-cream/80 uppercase transition-colors hover:text-cream hover:opacity-100"
+            class="text-xs font-medium tracking-[0.25em] text-ink/80 uppercase transition-colors hover:text-ink hover:opacity-100"
           >
             {link.label}
           </a>
@@ -47,7 +47,7 @@ const contactHref = solid ? '/#contact' : '#contact';
 
     <a
       href={contactHref}
-      class="hidden rounded-full border border-cream/60 px-6 py-2 text-xs font-medium tracking-[0.25em] text-cream uppercase transition-all hover:border-cream hover:bg-cream hover:text-burgundy hover:opacity-100 md:inline-block"
+      class="hidden rounded-full border border-ink/60 px-6 py-2 text-xs font-medium tracking-[0.25em] text-ink uppercase transition-all hover:border-ink hover:bg-ink hover:text-paper hover:opacity-100 md:inline-block"
     >
       CONTACT ME
     </a>
@@ -58,28 +58,28 @@ const contactHref = solid ? '/#contact' : '#contact';
       aria-label="Toggle menu"
       aria-expanded="false"
     >
-      <span class="block h-0.5 w-6 bg-cream transition-transform duration-300"></span>
-      <span class="block h-0.5 w-6 bg-cream transition-opacity duration-300"></span>
-      <span class="block h-0.5 w-6 bg-cream transition-transform duration-300"></span>
+      <span class="block h-0.5 w-6 bg-ink transition-transform duration-200"></span>
+      <span class="block h-0.5 w-6 bg-ink transition-opacity duration-200"></span>
+      <span class="block h-0.5 w-6 bg-ink transition-transform duration-200"></span>
     </button>
   </nav>
 
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="pointer-events-none fixed inset-0 top-0 left-0 z-40 flex flex-col items-center justify-center gap-8 bg-burgundy opacity-0 transition-opacity duration-500 md:hidden"
+    class="pointer-events-none fixed inset-0 top-0 left-0 z-40 flex flex-col items-center justify-center gap-8 bg-paper opacity-0 transition-opacity duration-200 md:hidden"
   >
     {navLinks.map((link) => (
       <a
         href={link.href}
-        class="mobile-link text-2xl font-medium tracking-[0.2em] text-cream uppercase"
+        class="mobile-link text-2xl font-medium tracking-[0.2em] text-ink uppercase"
       >
         {link.label}
       </a>
     ))}
     <a
       href={contactHref}
-      class="mobile-link mt-4 rounded-full border border-cream/60 px-8 py-3 text-sm tracking-[0.25em] text-cream uppercase"
+      class="mobile-link mt-4 rounded-full border border-ink/60 px-8 py-3 text-sm tracking-[0.25em] text-ink uppercase"
     >
       CONTACT ME
     </a>
@@ -116,11 +116,11 @@ const contactHref = solid ? '/#contact' : '#contact';
     function updateNavbar() {
       if (!navbar) return;
       if (window.scrollY > scrollThreshold) {
-        navbar.style.backgroundColor = 'rgba(86, 10, 23, 0.92)';
+        navbar.style.backgroundColor = 'rgba(222, 203, 173, 0.95)';
         navbar.style.backdropFilter = 'blur(12px)';
         navbar.style.paddingTop = '0.75rem';
         navbar.style.paddingBottom = '0.75rem';
-        navbar.style.boxShadow = '0 1px 12px rgba(0,0,0,0.25)';
+        navbar.style.boxShadow = '0 1px 12px rgba(37, 52, 79, 0.12)';
       } else {
         navbar.style.backgroundColor = 'transparent';
         navbar.style.backdropFilter = 'none';

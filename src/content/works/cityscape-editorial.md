@@ -2,7 +2,7 @@
 title: "Cityscape Editorial"
 category: "Content Creation"
 description: "Produced a long-form editorial series exploring urban culture, generating over 50K reads and syndication across three major publications."
-color: "bg-olive/15"
+color: "bg-ink/10"
 ---
 
 ## The Vision
