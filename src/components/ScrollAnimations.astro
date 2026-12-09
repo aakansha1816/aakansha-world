@@ -5,9 +5,13 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  // Snappy by default: short durations and a sharp ease-out.
+  const EASE = 'power4.out';
+  gsap.defaults({ ease: EASE });
+
   // --- Lenis smooth scroll ---
   const lenis = new Lenis({
-    duration: 1.2,
+    duration: 0.8,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     touchMultiplier: 2,
   });
@@ -29,129 +33,94 @@
     });
   });
 
-  // --- Hero animations (on page load) ---
-  gsap.set('#navbar', { opacity: 0 });
-  gsap.set('#hero-line-1', { y: 40, opacity: 0 });
-  gsap.set('#hero-line-2', { y: 40, opacity: 0 });
-  gsap.set('#hero-links', { opacity: 0 });
-
-  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  heroTl
-    .to('#navbar', { opacity: 1, duration: 0.6, delay: 0.2 })
-    .to('#hero-line-1', { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
-    .to('#hero-line-2', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-    .to('#hero-links', { opacity: 1, duration: 0.6 }, '-=0.4');
-
-  // --- About section ---
-  gsap.set('#silhouette-svg', { opacity: 0 });
-  gsap.set('#about-heading', { opacity: 0, y: 30 });
-  gsap.set('#about-bio', { opacity: 0, y: 30 });
-
-  gsap.to('#silhouette-svg', {
-    opacity: 1,
-    duration: 0.3,
-    scrollTrigger: { trigger: '#about', start: 'top 80%' },
-  });
-
-  gsap.utils.toArray<HTMLElement>('.skill-item').forEach((item, i) => {
-    gsap.set(item, { opacity: 0, x: i % 2 === 0 ? -30 : 30 });
-    gsap.to(item, {
-      opacity: 1,
-      x: 0,
-      duration: 0.6,
-      delay: i * 0.1,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: '#about', start: 'top 50%' },
-    });
-  });
-
-  gsap.to('#about-heading', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '#about-heading', start: 'top 85%' },
-  });
-
-  gsap.to('#about-bio', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '#about-bio', start: 'top 85%' },
-  });
-
-  // --- Works section ---
-  gsap.set('.works-heading', { opacity: 0, y: 40 });
-  gsap.to('.works-heading', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '.works-heading', start: 'top 85%' },
-  });
-
-  gsap.utils.toArray<HTMLElement>('.work-card').forEach((card, i) => {
-    gsap.set(card, { opacity: 0, y: 50 });
-    gsap.to(card, {
+  // Fade + rise for a single element when it scrolls into view.
+  const reveal = (
+    target: string | Element,
+    { y = 0, x = 0, delay = 0, duration = 0.45, start = 'top 88%' } = {},
+  ) => {
+    gsap.set(target, { opacity: 0, y, x });
+    gsap.to(target, {
       opacity: 1,
       y: 0,
-      duration: 0.7,
-      delay: i * 0.15,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: card, start: 'top 90%' },
+      x: 0,
+      duration,
+      delay,
+      scrollTrigger: { trigger: target, start },
     });
+  };
+
+  // --- Hero animations (on page load) ---
+  gsap.set('#navbar', { opacity: 0 });
+  gsap.set('.hero-intro', { y: 16, opacity: 0 });
+  gsap.set('.hero-line-1', { y: 30, opacity: 0 });
+  gsap.set('.hero-line-2', { y: 30, opacity: 0 });
+  gsap.set('#hero-links', { opacity: 0 });
+  gsap.set('#hero-scroll', { opacity: 0 });
+
+  const heroTl = gsap.timeline();
+  heroTl
+    .to('#navbar', { opacity: 1, duration: 0.3, delay: 0.05 })
+    .to('.hero-intro', { opacity: 1, y: 0, duration: 0.4 }, '-=0.15')
+    .to('.hero-line-1', { opacity: 1, y: 0, duration: 0.5 }, '-=0.25')
+    .to('.hero-line-2', { opacity: 1, y: 0, duration: 0.5 }, '-=0.35')
+    .to('#hero-links', { opacity: 1, duration: 0.3 }, '-=0.25')
+    .to('#hero-scroll', { opacity: 1, duration: 0.4 }, '-=0.2');
+
+  // --- About section ---
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skillItems = gsap.utils.toArray<HTMLElement>('.skill-item');
+
+  if (reduceMotion) {
+    gsap.set(['#silhouette-svg', '.skill-item'], { opacity: 1 });
+  } else {
+    // Photo fades in in place; arrows then draw on and their labels slide out
+    // from the arrow head.
+    gsap.set('#silhouette-svg', { opacity: 0 });
+    gsap.set('.skill-item', { opacity: 1 });
+    gsap.set('.skill-item .arrow-svg path', { opacity: 0 });
+
+    skillItems.forEach((item, i) => {
+      item.querySelectorAll<SVGPathElement>('.arrow-svg path').forEach((path) => {
+        const length = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+      });
+      gsap.set(item.querySelector('.skill-text'), { opacity: 0, x: i % 2 === 0 ? -10 : 10 });
+    });
+
+    const aboutTl = gsap.timeline({
+      scrollTrigger: { trigger: '#about-visual', start: 'top 75%' },
+    });
+
+    aboutTl.to('#silhouette-svg', { opacity: 1, duration: 0.45, ease: 'power1.out' });
+
+    skillItems.forEach((item, i) => {
+      const [stem, head] = Array.from(item.querySelectorAll<SVGPathElement>('.arrow-svg path'));
+      const at = 0.25 + i * 0.09;
+      aboutTl
+        .set([stem, head], { opacity: 1 }, at)
+        .to(stem, { strokeDashoffset: 0, duration: 0.28, ease: 'power2.out' }, at)
+        .to(head, { strokeDashoffset: 0, duration: 0.12, ease: 'power1.out' }, at + 0.22)
+        .to(item.querySelector('.skill-text'), { opacity: 1, x: 0, duration: 0.3 }, at + 0.15);
+    });
+  }
+
+  reveal('#about-heading', { y: 24, start: 'top 90%' });
+  reveal('#about-bio', { y: 24, start: 'top 90%' });
+
+  // --- Works section ---
+  reveal('.works-heading', { y: 30 });
+  gsap.utils.toArray<HTMLElement>('.work-card').forEach((card, i) => {
+    reveal(card, { y: 30, delay: (i % 2) * 0.06, start: 'top 92%' });
   });
 
   // --- Blogs section ---
-  gsap.set('.blogs-heading', { opacity: 0, y: 40 });
-  gsap.to('.blogs-heading', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '.blogs-heading', start: 'top 85%' },
-  });
-
+  reveal('.blogs-heading', { y: 30 });
   gsap.utils.toArray<HTMLElement>('.blog-card').forEach((card, i) => {
-    const fromX = i % 2 === 0 ? -40 : 40;
-    gsap.set(card, { opacity: 0, x: fromX });
-    gsap.to(card, {
-      opacity: 1,
-      x: 0,
-      duration: 0.7,
-      delay: i * 0.12,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: card, start: 'top 90%' },
-    });
+    reveal(card, { x: i % 2 === 0 ? -24 : 24, delay: (i % 3) * 0.05, start: 'top 92%' });
   });
 
   // --- Contact section ---
-  gsap.set('.contact-heading', { opacity: 0, y: 40 });
-  gsap.set('.contact-sub', { opacity: 0, y: 20 });
-  gsap.set('#contact-form', { opacity: 0, y: 40 });
-
-  gsap.to('.contact-heading', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '.contact-heading', start: 'top 85%' },
-  });
-
-  gsap.to('.contact-sub', {
-    opacity: 1,
-    y: 0,
-    duration: 0.6,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '.contact-sub', start: 'top 85%' },
-  });
-
-  gsap.to('#contact-form', {
-    opacity: 1,
-    y: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    scrollTrigger: { trigger: '#contact-form', start: 'top 85%' },
-  });
+  reveal('.contact-heading', { y: 30 });
+  reveal('.contact-sub', { y: 16, duration: 0.4 });
+  reveal('#contact-form', { y: 30 });
 </script>

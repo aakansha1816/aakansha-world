@@ -1,46 +1,522 @@
 ---
+// Spotlight hero. Two identical copies of the name stack sit exactly on top of
+// each other: the lower one is outline only on paper, the upper one is solid
+// paper type on a field of ink, carrying a handful of asides with it. The upper
+// copy is masked to a soft circle that follows the cursor, so the page opens as
+// quiet typography and gives the rest up only to someone who moves.
+//
+// Each letter is its own inline-block so the hover script can move it alone.
+const letters = (word: string) => [...word];
 
+// Revealed inside the torch. One word each — the pool of light is only so wide,
+// and half a phrase reads as a bug rather than a joke. Three fit at every width,
+// so none of them is dropped on a phone. Emoticons are kept to plain ASCII: a
+// kaomoji built from ツ or ಠ has no glyph in either face and would silently fall
+// back to a system font mid-line. `place` is the layer-relative spot.
+const quirks = [
+  { word: 'Overorganised', face: '^_^', place: 'top-[15%] left-[6%]' },
+  { word: 'Chatty', face: ':D', place: 'top-[40%] right-[12%]' },
+  { word: 'Risk taker', face: '>:)', place: 'bottom-[22%] right-[9%]' },
+];
 ---
 
 <section
   id="home"
-  class="relative flex min-h-screen flex-col justify-between overflow-hidden bg-burgundy px-6 pt-24 pb-10 md:px-10 lg:px-16"
+  class="relative flex min-h-screen flex-col justify-between overflow-hidden bg-paper"
 >
-  <div class="relative mt-auto flex flex-1 flex-col justify-center">
-    <!-- Large name typography -->
-    <div class="relative z-20">
-      <h1 class="hero-name font-heading leading-[0.85] font-black tracking-tight text-cream">
-        <span
-          id="hero-line-1"
-          class="block text-[clamp(3rem,12vw,11rem)] opacity-0"
-        >
-          AAKANSHA
-        </span>
-        <span
-          id="hero-line-2"
-          class="block text-right text-[clamp(3rem,12vw,11rem)] opacity-0 md:mr-0"
-        >
-          BABU
-        </span>
-      </h1>
-    </div>
+  <!-- Resting state: the name in outline on bare paper. -->
+  <div class="hero-inner">
+    <h1
+      class="hero-name font-heading w-fit leading-[0.85] font-black tracking-tight select-none"
+      aria-label="Hello, I’m Aakansha Babu"
+    >
+      <!-- Eyebrow: same family as the name, but light, italic and small, so it
+           reads as a spoken aside rather than part of the lockup. -->
+      <span
+        class="hero-intro hero-eyebrow mb-3 block text-[clamp(1.1rem,3.2vw,2.25rem)] leading-none font-normal tracking-normal italic md:mb-4"
+        aria-hidden="true"
+      >
+        Hello, I’m
+      </span>
+      <span class="hero-line-1 block text-[clamp(3rem,10vw,9rem)]" aria-hidden="true">
+        {letters('AAKANSHA').map((ch) => <span class="hero-letter inline-block">{ch}</span>)}
+      </span>
+      <!-- Indented to the left edge of the S in AAKANSHA. Measured off the
+           rendered line, so it is in em of the shared font size and holds at
+           every step of the clamp. -->
+      <span class="hero-line-2 ml-[3.548em] block text-[clamp(3rem,10vw,9rem)]" aria-hidden="true">
+        {letters('BABU').map((ch) => <span class="hero-letter inline-block">{ch}</span>)}
+      </span>
+    </h1>
   </div>
 
-  <!-- Bottom links -->
-  <div id="hero-links" class="relative z-20 mt-8 flex gap-8 opacity-0">
+  <!-- The torch. Same lockup, same place, drawn solid on ink and masked to a
+       circle around the pointer. The script writes --mx / --my / --r; the
+       defaults below are what a visitor sees before anything moves. -->
+  <div id="hero-reveal" class="hero-reveal">
+    <div class="hero-inner" aria-hidden="true">
+      <div class="hero-name font-heading w-fit leading-[0.85] font-black tracking-tight select-none">
+        <span
+          class="hero-intro hero-eyebrow mb-3 block text-[clamp(1.1rem,3.2vw,2.25rem)] leading-none font-normal tracking-normal italic md:mb-4"
+        >
+          Hello, I’m
+        </span>
+        <span class="hero-line-1 block text-[clamp(3rem,10vw,9rem)]">
+          {letters('AAKANSHA').map((ch) => <span class="hero-letter inline-block">{ch}</span>)}
+        </span>
+        <span class="hero-line-2 ml-[3.548em] block text-[clamp(3rem,10vw,9rem)]">
+          {letters('BABU').map((ch) => <span class="hero-letter inline-block">{ch}</span>)}
+        </span>
+      </div>
+    </div>
+
+    <!-- Left in the accessibility tree on purpose: the mask hides these from
+         sight, not from a screen reader. -->
+    <ul class="hero-quirks">
+      {quirks.map((quirk) => (
+        <li class={`hero-quirk absolute ${quirk.place}`}>
+          <span class="mb-2 block h-px w-7 bg-gold/70" aria-hidden="true"></span>
+          <p class="font-heading text-[clamp(1.1rem,2vw,1.85rem)] leading-snug text-paper italic">
+            {quirk.word}
+            <span class="font-body ml-1.5 text-[0.72em] tracking-wide text-gold not-italic">
+              {quirk.face}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Scroll cue: the wrapper does the centring so GSAP can fade it freely.
+       Lifted above the links row on phones, where the two would collide. -->
+  <div
+    id="hero-scroll"
+    class="absolute bottom-20 left-1/2 z-40 -translate-x-1/2 opacity-0 md:bottom-10"
+  >
+    <a
+      href="#about"
+      aria-label="Scroll down to the about section"
+      class="flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 text-ink transition-colors duration-200 hover:border-ink hover:bg-ink/10 hover:opacity-100"
+    >
+      <svg
+        class="scroll-cue-arrow h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 4v15M6 13l6 6 6-6"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Bottom links. Held clear of the torch by the vertical clamp in the
+       script, so they stay ink-on-paper at all times. -->
+  <div
+    id="hero-links"
+    class="relative z-40 mt-auto flex gap-8 px-6 pb-10 opacity-0 md:px-10 lg:px-16"
+  >
     <a
       href="https://linkedin.com"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-xs font-medium tracking-[0.25em] text-cream uppercase hover:opacity-100"
+      class="text-xs font-medium tracking-[0.25em] text-ink uppercase hover:opacity-100"
     >
       LINKEDIN.
     </a>
     <a
       href="#"
-      class="text-xs font-medium tracking-[0.25em] text-cream uppercase hover:opacity-100"
+      class="text-xs font-medium tracking-[0.25em] text-ink uppercase hover:opacity-100"
     >
       RESUME
     </a>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const hero = document.getElementById('home');
+  const reveal = document.getElementById('hero-reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- The torch -------------------------------------------------------------
+  // Skipped entirely under reduced motion: the stylesheet then drops the mask,
+  // leaving a still hero of paper type and asides on ink.
+  if (hero && reveal && !reduceMotion) {
+    let pointerX = 0.5;
+    let pointerY = 0.42;
+    let pointerInside = false;
+    let last = performance.now();
+    let raf = 0;
+
+    // The torch as a ball, in hero pixels. Negative x means "not placed yet".
+    let bx = -1;
+    let by = 0;
+    let vx = 0;
+    let vy = 0;
+
+    const SPEED = 2.6; // px per frame, held constant — no gravity, no damping
+    const MIN_AXIS = 0.28; // keep the heading off the horizontal and vertical
+
+    // A phone gets a proportionally smaller pool than its narrow width would
+    // otherwise give it, or the torch swallows the whole screen.
+    const radius = () => {
+      const w = hero.clientWidth;
+      return Math.max(90, Math.min(330, w * (w < 768 ? 0.26 : 0.17)));
+    };
+
+    // The box the ball is allowed to bounce around in. The ceiling keeps the
+    // light clear of the navbar, which sits in a fixed layer of its own and so
+    // cannot invert with the rest of the chrome. The floor is loose: the links
+    // row and the scroll cue blend against whatever is under them.
+    const bounds = () => {
+      const r = radius();
+      const w = hero.clientWidth || 1;
+      const h = hero.clientHeight || 1;
+      const padX = r * 0.3;
+      const minY = Math.min(r * 0.9 + 72, h * 0.45);
+      return {
+        r,
+        w,
+        h,
+        minX: padX,
+        maxX: Math.max(padX, w - padX),
+        minY,
+        maxY: Math.max(minY, h - (r * 0.25 + 24)),
+      };
+    };
+
+    const onMove = (event: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      pointerX = (event.clientX - rect.left) / rect.width;
+      pointerY = (event.clientY - rect.top) / rect.height;
+      pointerInside = true;
+    };
+
+    const release = () => {
+      pointerInside = false;
+    };
+
+    // The links row and the scroll cue sit where the ball can roll over them.
+    // Their boxes are measured once, and each is told to switch to paper while
+    // the light is actually on it. A blend mode would be less code but it reads
+    // the colour underneath: differenced white comes out sand over ink and pale
+    // cyan over burgundy, so the ball could not be recoloured freely.
+    const chrome: { el: HTMLElement; x: number; y: number; w: number; h: number; lit: boolean }[] = [];
+    const measureChrome = () => {
+      chrome.length = 0;
+      const heroBox = hero.getBoundingClientRect();
+      ['hero-links', 'hero-scroll'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        chrome.push({
+          el,
+          x: box.left - heroBox.left,
+          y: box.top - heroBox.top,
+          w: box.width,
+          h: box.height,
+          lit: false,
+        });
+      });
+    };
+    measureChrome();
+    window.addEventListener('resize', measureChrome);
+
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', release);
+    // A finger never fires pointerleave, so the drift would never resume after
+    // the first tap without these.
+    hero.addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && release());
+    hero.addEventListener('pointercancel', release);
+
+    const frame = (now: number) => {
+      const dt = Math.min(48, now - last);
+      last = now;
+      const step = dt / 16.67; // frames elapsed, so the motion survives a stutter
+      const b = bounds();
+
+      if (bx < 0) {
+        bx = b.w * 0.5;
+        by = b.h * 0.42;
+        vx = SPEED;
+        vy = -SPEED * 0.6;
+      }
+
+      if (pointerInside) {
+        // Follow the cursor. Velocity is kept up to date from the easing itself,
+        // so when the pointer leaves, the ball is thrown rather than dropped.
+        const k = Math.min(1, 0.12 * step);
+        const px = pointerX * b.w;
+        const py = Math.min(Math.max(pointerY * b.h, b.minY), b.maxY);
+        vx = (px - bx) * k;
+        vy = (py - by) * k;
+        bx += vx;
+        by += vy;
+      } else {
+        // Nobody is driving: the old screensaver. One speed, straight lines,
+        // and a clean reflection off each wall — no gravity, nothing lost on
+        // impact, so it tracks the same diagonals forever.
+        //
+        // Normalising every frame also absorbs the hand-off: whatever velocity
+        // the pointer left behind becomes a heading, not a speed.
+        let heading = Math.hypot(vx, vy);
+        if (heading < 0.001) {
+          vx = SPEED;
+          vy = -SPEED * 0.6;
+          heading = Math.hypot(vx, vy);
+        }
+        vx = (vx / heading) * SPEED;
+        vy = (vy / heading) * SPEED;
+
+        // A heading too close to flat would slide along one wall and never
+        // reach the others, which is the one thing the screensaver never did.
+        if (Math.abs(vy) < SPEED * MIN_AXIS) vy = (vy < 0 ? -1 : 1) * SPEED * MIN_AXIS;
+        if (Math.abs(vx) < SPEED * MIN_AXIS) vx = (vx < 0 ? -1 : 1) * SPEED * MIN_AXIS;
+
+        bx += vx * step;
+        by += vy * step;
+
+        if (bx <= b.minX) {
+          bx = b.minX;
+          vx = Math.abs(vx);
+        } else if (bx >= b.maxX) {
+          bx = b.maxX;
+          vx = -Math.abs(vx);
+        }
+
+        if (by <= b.minY) {
+          by = b.minY;
+          vy = Math.abs(vy);
+        } else if (by >= b.maxY) {
+          by = b.maxY;
+          vy = -Math.abs(vy);
+        }
+      }
+
+      // One fixed size: a reflection changes the ball's heading, never its
+      // radius. It only ever resizes with the window.
+      const r = b.r;
+
+      // Light anything the solid part of the circle is currently covering.
+      for (let i = 0; i < chrome.length; i++) {
+        const c = chrome[i];
+        const nx = Math.min(Math.max(bx, c.x), c.x + c.w);
+        const ny = Math.min(Math.max(by, c.y), c.y + c.h);
+        const lit = Math.hypot(bx - nx, by - ny) < r * 0.82;
+        if (lit !== c.lit) {
+          c.lit = lit;
+          c.el.classList.toggle('is-lit', lit);
+        }
+      }
+
+      reveal.style.setProperty('--mx', `${((bx / b.w) * 100).toFixed(2)}%`);
+      reveal.style.setProperty('--my', `${((by / b.h) * 100).toFixed(2)}%`);
+      reveal.style.setProperty('--r', `${r.toFixed(1)}px`);
+      raf = requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // Stop burning frames once the hero has scrolled away.
+    new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { threshold: 0 },
+    ).observe(hero);
+
+    start();
+  }
+
+  // --- Letter zoom -----------------------------------------------------------
+  // Letters swell slightly as the cursor nears them and ease back as it leaves.
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (canHover && !reduceMotion) {
+    const letters = Array.from(document.querySelectorAll<HTMLElement>('.hero-letter'));
+    const REACH = 36; // px beyond a letter's edge where its zoom starts to fade in
+    const MAX_ZOOM = 0.09; // scale added when the cursor is right on a letter
+
+    // One eased setter per letter, so the zoom glides instead of snapping.
+    const zoomTo = letters.map((el) => {
+      const opts = { duration: 0.45, ease: 'power3.out' };
+      const toX = gsap.quickTo(el, 'scaleX', opts);
+      const toY = gsap.quickTo(el, 'scaleY', opts);
+      return (scale: number) => {
+        toX(scale);
+        toY(scale);
+      };
+    });
+
+    const zoomAll = (clientX: number, clientY: number) => {
+      letters.forEach((el, i) => {
+        // Measure the letter's unscaled box (scaling is about its centre), so a
+        // zoomed letter doesn't grow its own hit area and drag neighbours in.
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const gapX = Math.max(Math.abs(clientX - cx) - el.offsetWidth / 2, 0);
+        const gapY = Math.max(Math.abs(clientY - cy) - el.offsetHeight / 2, 0);
+        const t = Math.max(0, 1 - Math.hypot(gapX, gapY) / REACH);
+        // Smoothstep falloff: gentle at the edge of the reach, full on the letter.
+        zoomTo[i](1 + MAX_ZOOM * t * t * (3 - 2 * t));
+      });
+    };
+
+    const reset = () => zoomTo.forEach((to) => to(1));
+
+    hero?.addEventListener('pointermove', (e) => zoomAll(e.clientX, e.clientY));
+    hero?.addEventListener('pointerleave', reset);
+    // The page moving under a still cursor would leave stale zoom behind.
+    window.addEventListener('scroll', reset, { passive: true });
+  }
+</script>
+
+<style>
+  /* Both copies of the lockup use this box, so they land on exactly the same
+     pixels. Padding holds the name clear of the navbar and the links row. */
+  .hero-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 1.5rem 7rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      padding: 7rem 2.5rem 6rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-inner {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  /* Resting copy: outline only. */
+  .hero-name {
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+
+  .hero-eyebrow {
+    color: transparent;
+    -webkit-text-stroke: 0.6px color-mix(in srgb, var(--color-ink) 50%, transparent);
+  }
+
+  @media (min-width: 768px) {
+    .hero-name {
+      -webkit-text-stroke-width: 1.5px;
+    }
+  }
+
+  /* The torch. --r, --mx and --my are driven from the script. */
+  .hero-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background-color: var(--color-ink);
+    -webkit-mask-image: radial-gradient(
+      circle var(--r, 210px) at var(--mx, 50%) var(--my, 42%),
+      #000 0%,
+      #000 74%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      circle var(--r, 210px) at var(--mx, 50%) var(--my, 42%),
+      #000 0%,
+      #000 74%,
+      transparent 100%
+    );
+  }
+
+  /* Inside the torch the type is solid paper, not outline. */
+  .hero-reveal .hero-name,
+  .hero-reveal .hero-eyebrow {
+    color: var(--color-paper);
+    -webkit-text-stroke: 0;
+  }
+
+  .hero-reveal .hero-eyebrow {
+    color: var(--color-tan);
+  }
+
+  .hero-quirks {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* One word plus a face, so it never wraps: a 13rem box put the emoticon on a
+     line of its own, which read as a mistake. */
+  .hero-quirk {
+    white-space: nowrap;
+  }
+
+  @keyframes scroll-cue-bob {
+    0%,
+    100% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  .scroll-cue-arrow {
+    animation: scroll-cue-bob 1.8s ease-in-out infinite;
+  }
+
+  /* The torch is free to roll over the bottom of the hero, so the chrome down
+     there flips to paper while the light is on it. The script adds .is-lit;
+     the fade keeps the swap from flickering as the ball clips a corner. */
+  #hero-links a,
+  #hero-scroll a {
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  #hero-links.is-lit a,
+  #hero-scroll.is-lit a {
+    color: var(--color-paper);
+  }
+
+  #hero-scroll.is-lit a {
+    border-color: color-mix(in srgb, var(--color-paper) 45%, transparent);
+  }
+
+  #hero-scroll.is-lit a:hover {
+    border-color: var(--color-paper);
+    background-color: color-mix(in srgb, var(--color-paper) 12%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue-arrow {
+      animation: none;
+    }
+
+    /* No torch to chase: show the lit version of the hero outright. */
+    .hero-reveal {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+</style>
