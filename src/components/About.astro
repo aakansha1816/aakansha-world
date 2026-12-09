@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // Hand-traced outline of Aakansha in the graduation photo, in that photo's own
 // pixel coordinates (1200 x 1599). [x, y, corner?] — corner points stay sharp
 // (mortarboard, bottom edge); everything else is smoothed into a curve.
@@ -113,7 +114,7 @@ const skills = [
           </mask>
         </defs>
         <image
-          href="/images/aakansha.jpeg"
+          href={withBase("/images/aakansha.jpeg")}
           x="0"
           y="0"
           width="1200"
