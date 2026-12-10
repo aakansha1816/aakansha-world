@@ -1,6 +1,8 @@
 ---
 import { withBase } from '../lib/url';
 import { getCollection } from 'astro:content';
+import ReelPhone from './ReelPhone.astro';
+import { accounts } from '../data/reel-stats';
 
 // Lowest `order` first, then alphabetical, so a project can be pinned to the
 // top without renaming its file.
@@ -13,12 +15,7 @@ const projects = (await getCollection('works')).sort(
 
 <section
   id="works"
-  class:list={[
-    'relative overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16',
-    // A full viewport is right for a list of projects and a lot of empty
-    // paper for a two-line holding message.
-    projects.length > 0 && 'min-h-screen',
-  ]}
+  class="relative min-h-screen overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16"
 >
   <div class="mx-auto max-w-6xl">
     <h2
@@ -27,8 +24,39 @@ const projects = (await getCollection('works')).sort(
       WORKS
     </h2>
 
+    <!-- Reel performance -->
+    <div
+      class="work-card mt-16 grid items-center gap-12 border-t border-ink/15 pt-14 opacity-0 lg:grid-cols-[1fr_auto] lg:gap-20"
+    >
+      <div>
+        <p class="font-heading text-3xl leading-tight font-bold text-ink md:text-5xl">
+          Short-form video,<br />measured.
+        </p>
+        <p class="mt-6 max-w-lg text-sm leading-relaxed text-ink/70 md:text-base">
+          Two accounts, two very different audiences. These are Instagram&rsquo;s
+          own public view counts rather than estimates &mdash; switch between
+          them on the phone.
+        </p>
+
+        <dl class="mt-10 space-y-6 border-t border-ink/10 pt-8">
+          {accounts.map((account) => (
+            <div>
+              <dt class="text-[10px] font-semibold tracking-[0.2em] text-mortuum uppercase md:text-xs">
+                @{account.handle}
+              </dt>
+              <dd class="mt-2 text-sm leading-relaxed text-ink/70 md:text-base">
+                {account.note}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <ReelPhone />
+    </div>
+
     {projects.length > 0 ? (
-      <ol class="mt-16 border-t border-ink/15">
+      <ol class="mt-20 border-t border-ink/15">
         {projects.map((project, i) => (
           <li class="work-card opacity-0">
             <a
@@ -85,19 +113,16 @@ const projects = (await getCollection('works')).sort(
         ))}
       </ol>
     ) : (
-      <div class="work-card mt-16 border-t border-ink/15 pt-12 opacity-0">
-        <p
-          class="font-heading text-2xl leading-snug font-bold text-ink italic md:text-4xl"
-        >
-          Case studies in progress.
+      <div class="work-card mt-20 border-t border-ink/15 pt-12 opacity-0">
+        <p class="font-heading text-xl leading-snug font-bold text-ink italic md:text-2xl">
+          Written case studies in progress.
         </p>
-        <p class="mt-5 max-w-xl text-sm leading-relaxed text-ink/70 md:text-base">
-          The work is real; these write-ups aren&rsquo;t finished yet. Until they
-          are, LinkedIn has the short version and the r&eacute;sum&eacute; has
-          the dates.
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink/70 md:text-base">
+          Until they are up, LinkedIn has the short version and the
+          r&eacute;sum&eacute; has the dates.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
           <a
             href="https://www.linkedin.com/in/aakansha-babu-39b37a24a"
             target="_blank"
