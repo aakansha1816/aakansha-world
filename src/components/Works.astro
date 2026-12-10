@@ -1,8 +1,9 @@
 ---
 import { withBase } from '../lib/url';
 import { getCollection } from 'astro:content';
-import ReelPhone from './ReelPhone.astro';
-import { accounts } from '../data/reel-stats';
+import StatsPhone from './StatsPhone.astro';
+import Magazine from './Magazine.astro';
+import { channels } from '../data/channels';
 
 // Lowest `order` first, then alphabetical, so a project can be pinned to the
 // top without renaming its file.
@@ -15,7 +16,7 @@ const projects = (await getCollection('works')).sort(
 
 <section
   id="works"
-  class="relative min-h-screen overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16"
+  class="relative overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16"
 >
   <div class="mx-auto max-w-6xl">
     <h2
@@ -24,39 +25,68 @@ const projects = (await getCollection('works')).sort(
       WORKS
     </h2>
 
-    <!-- Reel performance -->
+    <!-- Channels -->
     <div
       class="work-card mt-16 grid items-center gap-12 border-t border-ink/15 pt-14 opacity-0 lg:grid-cols-[1fr_auto] lg:gap-20"
     >
       <div>
         <p class="font-heading text-3xl leading-tight font-bold text-ink md:text-5xl">
-          Short-form video,<br />measured.
+          Reach,<br />measured.
         </p>
         <p class="mt-6 max-w-lg text-sm leading-relaxed text-ink/70 md:text-base">
-          Two accounts, two very different audiences. These are Instagram&rsquo;s
-          own public view counts rather than estimates &mdash; switch between
-          them on the phone.
+          Two channels, two very different audiences. Every figure here is one
+          the platform shows publicly &mdash; no estimates, and nothing taken
+          from a private analytics screen.
         </p>
 
         <dl class="mt-10 space-y-6 border-t border-ink/10 pt-8">
-          {accounts.map((account) => (
+          {channels.map((channel) => (
             <div>
               <dt class="text-[10px] font-semibold tracking-[0.2em] text-mortuum uppercase md:text-xs">
-                @{account.handle}
+                <a
+                  href={channel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline-offset-4 hover:underline"
+                >
+                  {channel.platform} &mdash; {channel.display}
+                </a>
               </dt>
               <dd class="mt-2 text-sm leading-relaxed text-ink/70 md:text-base">
-                {account.note}
+                {channel.note}
               </dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <ReelPhone />
+      <StatsPhone />
     </div>
 
-    {projects.length > 0 ? (
-      <ol class="mt-20 border-t border-ink/15">
+    <!-- Magazine -->
+    <div
+      class="work-card mt-24 grid items-center gap-12 border-t border-ink/15 pt-14 opacity-0 lg:grid-cols-[1fr_minmax(0,420px)] lg:gap-20"
+    >
+      <div>
+        <p class="font-heading text-3xl leading-tight font-bold text-ink md:text-5xl">
+          The portfolio,<br />as a magazine.
+        </p>
+        <p class="mt-6 max-w-lg text-sm leading-relaxed text-ink/70 md:text-base">
+          Branding, colour, type and campaign layouts, bound as spreads you turn
+          rather than scroll past.
+        </p>
+        <p class="mt-4 max-w-lg text-sm leading-relaxed text-ink/70 md:text-base">
+          The pages are marked <em>sample layout</em> because that is what they
+          are &mdash; the shape of a spread, waiting for the real piece. Each one
+          gets replaced as the finished work lands.
+        </p>
+      </div>
+
+      <Magazine />
+    </div>
+
+    {projects.length > 0 && (
+      <ol class="mt-24 border-t border-ink/15">
         {projects.map((project, i) => (
           <li class="work-card opacity-0">
             <a
@@ -112,34 +142,6 @@ const projects = (await getCollection('works')).sort(
           </li>
         ))}
       </ol>
-    ) : (
-      <div class="work-card mt-20 border-t border-ink/15 pt-12 opacity-0">
-        <p class="font-heading text-xl leading-snug font-bold text-ink italic md:text-2xl">
-          Written case studies in progress.
-        </p>
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink/70 md:text-base">
-          Until they are up, LinkedIn has the short version and the
-          r&eacute;sum&eacute; has the dates.
-        </p>
-
-        <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <a
-            href="https://www.linkedin.com/in/aakansha-babu-39b37a24a"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[10px] font-medium tracking-[0.25em] text-ink uppercase underline underline-offset-4 transition-colors hover:text-mortuum md:text-xs"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={withBase('/aakansha-babu-resume.pdf')}
-            download="Aakansha Babu Resume.pdf"
-            class="text-[10px] font-medium tracking-[0.25em] text-ink uppercase underline underline-offset-4 transition-colors hover:text-mortuum md:text-xs"
-          >
-            Download r&eacute;sum&eacute;
-          </a>
-        </div>
-      </div>
     )}
   </div>
 </section>

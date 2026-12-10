@@ -1,0 +1,132 @@
+---
+import { channels, checked } from '../data/channels';
+---
+
+<div class="stats-phone">
+  <!-- Channel switcher -->
+  <div class="mb-6 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Channels">
+    {channels.map((channel, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${channel.id}`}
+        aria-controls={`panel-${channel.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-channel={channel.id}
+        class="channel-tab rounded-full border border-ink/20 px-4 py-2 text-[10px] font-medium tracking-[0.15em] text-coffee uppercase transition-colors hover:border-ink/40 hover:text-ink aria-selected:border-ink aria-selected:bg-ink aria-selected:text-paper md:text-xs"
+      >
+        {channel.platform}
+      </button>
+    ))}
+  </div>
+
+  <!-- Phone -->
+  <div class="relative mx-auto w-[280px] rounded-[2.75rem] bg-ink p-2.5 shadow-2xl ring-1 ring-ink/10">
+    <div class="absolute top-4 left-1/2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-ink"></div>
+
+    <div class="relative overflow-hidden rounded-[2.25rem] bg-[#0c0c11]">
+      {channels.map((channel, i) => (
+        <div
+          role="tabpanel"
+          id={`panel-${channel.id}`}
+          aria-labelledby={`tab-${channel.id}`}
+          data-panel={channel.id}
+          hidden={i !== 0}
+          class="flex h-[560px] flex-col px-6 pt-14 pb-7 text-paper"
+        >
+          <!-- Who -->
+          <div class="border-b border-paper/15 pb-4">
+            <p class="text-[9px] tracking-[0.25em] text-gold uppercase">{channel.platform}</p>
+            <p class="font-body mt-2 text-sm font-semibold break-words">{channel.display}</p>
+            <p class="mt-1 text-[10px] tracking-[0.12em] text-paper/55 uppercase">
+              {channel.context}
+            </p>
+          </div>
+
+          <!-- Headline number -->
+          <div class="pt-7">
+            <p class="font-heading text-6xl leading-none font-black text-paper">
+              {channel.headline.value}
+            </p>
+            <p class="mt-2 text-[11px] tracking-[0.12em] text-paper/70 uppercase">
+              {channel.headline.label}
+            </p>
+          </div>
+
+          <!-- Supporting figures -->
+          <dl class="mt-7 space-y-3">
+            {channel.metrics.map((metric) => (
+              <div class="flex items-baseline justify-between border-b border-paper/10 pb-2">
+                <dt class="text-[10px] tracking-[0.12em] text-paper/55 uppercase">
+                  {metric.label}
+                </dt>
+                <dd class="font-body text-sm font-semibold text-paper">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="mt-auto">
+            {channel.bars ? (
+              <>
+                <p class="text-[9px] tracking-[0.25em] text-paper/50 uppercase">
+                  {channel.barsLabel}
+                </p>
+                <div class="mt-4 flex h-20 items-end gap-2">
+                  {channel.bars.map((bar) => (
+                    <div
+                      class="flex-1 rounded-sm bg-gold/80"
+                      style={`height:${Math.max(4, Math.round((bar.views / channel.bars![0].views) * 100))}%`}
+                    ></div>
+                  ))}
+                </div>
+                <div class="mt-2 flex gap-2">
+                  {channel.bars.map((bar) => (
+                    <span class="flex-1 text-center text-[8px] tracking-tight text-paper/55">
+                      {bar.label}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p class="border-l-2 border-gold/70 pl-4 text-[11px] leading-relaxed text-paper/75">
+                {channel.note}
+              </p>
+            )}
+
+            <p class="mt-5 text-[9px] leading-relaxed text-paper/45">
+              Public figures, {checked}.
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Toggle which channel's panel the phone shows. Every panel is rendered
+  // server-side; this only flips `hidden`.
+  const root = document.querySelector<HTMLElement>('.stats-phone');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.channel-tab'));
+    const show = (id: string) => {
+      tabs.forEach((tab) =>
+        tab.setAttribute('aria-selected', String(tab.dataset.channel === id)),
+      );
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== id;
+      });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(tab.dataset.channel!));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        show(next.dataset.channel!);
+      });
+    });
+  }
+</script>
