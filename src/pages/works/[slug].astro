@@ -18,7 +18,7 @@ const { Content } = await render(project);
 
 <Layout
   title={`${project.data.title} — Aakansha Babu`}
-  description={project.data.description}
+  description={project.data.summary}
 >
   <Navbar solid />
 
@@ -27,14 +27,34 @@ const { Content } = await render(project);
       <!-- Header -->
       <header class="mb-16">
         <span class="text-[10px] font-semibold tracking-[0.3em] text-mortuum uppercase md:text-xs">
-          {project.data.category}
+          {project.data.role}
         </span>
         <h1 class="mt-4 font-heading text-4xl font-black leading-tight tracking-tight text-ink md:text-5xl lg:text-6xl">
           {project.data.title}
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-coffee">
-          {project.data.description}
+          {project.data.summary}
         </p>
+        <p class="mt-4 font-body text-[10px] tracking-[0.2em] text-coffee uppercase md:text-xs">
+          {project.data.org}
+          <span class="text-coffee/50"> &middot; </span>
+          {project.data.period}
+        </p>
+        {project.data.result && (
+          <p class="mt-8 border-l-2 border-gold/70 pl-5 text-base leading-relaxed text-ink/80 md:text-lg">
+            {project.data.result}
+          </p>
+        )}
+        {project.data.link && (
+          <a
+            href={project.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-block text-[10px] font-medium tracking-[0.25em] text-mortuum uppercase underline underline-offset-4 transition-colors hover:text-ink md:text-xs"
+          >
+            View the work
+          </a>
+        )}
         <div class="mt-8 h-px w-16 bg-ink/20"></div>
       </header>
 

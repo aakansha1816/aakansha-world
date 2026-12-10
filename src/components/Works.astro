@@ -2,12 +2,23 @@
 import { withBase } from '../lib/url';
 import { getCollection } from 'astro:content';
 
-const projects = await getCollection('works');
+// Lowest `order` first, then alphabetical, so a project can be pinned to the
+// top without renaming its file.
+const projects = (await getCollection('works')).sort(
+  (a, b) =>
+    (a.data.order ?? 0) - (b.data.order ?? 0) ||
+    a.data.title.localeCompare(b.data.title),
+);
 ---
 
 <section
   id="works"
-  class="relative min-h-screen overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16"
+  class:list={[
+    'relative overflow-hidden bg-paper px-6 py-24 md:px-10 lg:px-16',
+    // A full viewport is right for a list of projects and a lot of empty
+    // paper for a two-line holding message.
+    projects.length > 0 && 'min-h-screen',
+  ]}
 >
   <div class="mx-auto max-w-6xl">
     <h2
@@ -16,30 +27,94 @@ const projects = await getCollection('works');
       WORKS
     </h2>
 
-    <div class="mt-16 grid gap-6 md:grid-cols-2 lg:gap-8">
-      {projects.map((project, i) => (
-        <a
-          href={withBase(`/works/${project.id}`)}
-          class={`work-card group relative block overflow-hidden rounded-lg ${project.data.color} p-8 opacity-0 transition-transform duration-300 hover:-translate-y-1 md:p-10`}
-          data-index={i}
+    {projects.length > 0 ? (
+      <ol class="mt-16 border-t border-ink/15">
+        {projects.map((project, i) => (
+          <li class="work-card opacity-0">
+            <a
+              href={withBase(`/works/${project.id}`)}
+              class="group flex items-baseline gap-5 border-b border-ink/15 py-8 md:gap-10 md:py-10"
+            >
+              <span
+                class="font-body text-[10px] tabular-nums tracking-[0.2em] text-coffee/60 md:text-xs"
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+                  <h3
+                    class="font-heading text-2xl leading-tight font-bold text-ink transition-colors duration-300 group-hover:text-mortuum md:text-4xl"
+                  >
+                    {project.data.title}
+                  </h3>
+                  <p class="font-body text-[10px] tracking-[0.2em] text-coffee uppercase md:text-xs">
+                    {project.data.org}
+                    <span class="text-coffee/50"> &middot; </span>
+                    {project.data.period}
+                  </p>
+                </div>
+
+                <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70 md:text-base">
+                  {project.data.summary}
+                </p>
+
+                <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <span class="text-[10px] font-semibold tracking-[0.25em] text-mortuum uppercase md:text-xs">
+                    {project.data.role}
+                  </span>
+                  {project.data.tags.map((tag) => (
+                    <span class="text-[10px] tracking-[0.15em] text-coffee/80 uppercase md:text-xs">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <span
+                class="mt-1 shrink-0 text-coffee transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                aria-hidden="true"
+              >
+                <svg class="h-3 w-3 md:h-4 md:w-4" fill="none" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5">
+                  <path d="M1 6h10M7 2l4 4-4 4" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="work-card mt-16 border-t border-ink/15 pt-12 opacity-0">
+        <p
+          class="font-heading text-2xl leading-snug font-bold text-ink italic md:text-4xl"
         >
-          <span class="mb-4 inline-block text-[10px] font-semibold tracking-[0.3em] text-mortuum uppercase md:text-xs">
-            {project.data.category}
-          </span>
-          <h3 class="font-heading text-2xl font-bold text-ink md:text-3xl">
-            {project.data.title}
-          </h3>
-          <p class="mt-4 text-sm leading-relaxed text-ink/75 md:text-base">
-            {project.data.description}
-          </p>
-          <div class="mt-6 flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-coffee uppercase transition-colors group-hover:text-ink/80">
-            <span>View Case Study</span>
-            <svg class="h-3 w-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5">
-              <path d="M1 6h10M7 2l4 4-4 4"/>
-            </svg>
-          </div>
-        </a>
-      ))}
-    </div>
+          Case studies in progress.
+        </p>
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-ink/70 md:text-base">
+          The work is real; these write-ups aren&rsquo;t finished yet. Until they
+          are, LinkedIn has the short version and the r&eacute;sum&eacute; has
+          the dates.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a
+            href="https://www.linkedin.com/in/aakansha-babu-39b37a24a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[10px] font-medium tracking-[0.25em] text-ink uppercase underline underline-offset-4 transition-colors hover:text-mortuum md:text-xs"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={withBase('/aakansha-babu-resume.pdf')}
+            download="Aakansha Babu Resume.pdf"
+            class="text-[10px] font-medium tracking-[0.25em] text-ink uppercase underline underline-offset-4 transition-colors hover:text-mortuum md:text-xs"
+          >
+            Download r&eacute;sum&eacute;
+          </a>
+        </div>
+      </div>
+    )}
   </div>
 </section>

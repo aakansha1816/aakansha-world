@@ -1,0 +1,31 @@
+Copy this into a new file in this folder named after the project, ending .md
+(for example beat-modules-social.md). The part between the --- lines is what
+the Works list and the case study page read; everything after it is the body
+of the page, written in Markdown.
+
+Only `result` and `link` are optional. Leave `result` out entirely rather than
+writing a number you cannot evidence.
+
+---
+title: "What the project was called"
+org: "Who it was for — employer or client"
+role: "What you actually did on it"
+period: "Mar 2025 – Nov 2025"
+summary: "One or two sentences for the list. Plain description of the work."
+tags: ["Social", "Content Strategy"]
+result: "Optional. A real, checkable outcome."
+link: "https://optional-link-to-the-live-work"
+order: 1
+---
+
+## Context
+
+What the situation was.
+
+## What I did
+
+The actual work.
+
+## Outcome
+
+What happened. Leave this out if there is nothing solid to put in it.
