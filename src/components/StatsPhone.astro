@@ -75,7 +75,7 @@ import { channels, checked } from '../data/channels';
                   {channel.bars.map((bar) => (
                     <div
                       class="flex-1 rounded-sm bg-gold/80"
-                      style={`height:${Math.max(4, Math.round((bar.views / channel.bars![0].views) * 100))}%`}
+                      style={`height:${Math.max(4, Math.round((bar.views / Math.max(...channel.bars!.map((b) => b.views))) * 100))}%`}
                     ></div>
                   ))}
                 </div>
