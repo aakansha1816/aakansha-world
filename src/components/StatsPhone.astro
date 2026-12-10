@@ -89,7 +89,7 @@ import { channels, checked } from '../data/channels';
               </>
             ) : (
               <p class="border-l-2 border-gold/70 pl-4 text-[11px] leading-relaxed text-paper/75">
-                {channel.note}
+                {channel.screenNote ?? channel.note}
               </p>
             )}
 

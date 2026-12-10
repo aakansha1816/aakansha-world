@@ -35,6 +35,13 @@ export type Channel = {
   bars?: { label: string; views: number }[];
   barsLabel?: string;
   note: string;
+  /**
+   * Short form of `note` for the phone screen, which has room for about a
+   * line. Keep any statement about where a figure came from: that is the
+   * part that stops the number being read as something it is not. The full
+   * `note` still runs in the list beside the phone.
+   */
+  screenNote?: string;
 };
 
 export const channels: Channel[] = [
@@ -69,6 +76,7 @@ export const channels: Channel[] = [
       { value: 'LinkedIn + TikTok', label: 'accounts handled' },
     ],
     note: 'I wrote and designed this post for Wendi AI, whose LinkedIn and TikTok I ran alongside my manager. The impression count is the page\u2019s own analytics figure, not a public one.',
+    screenNote: 'My copy and design. Impressions from the page\u2019s own analytics.',
   },
   {
     id: 'youtube',
@@ -108,5 +116,6 @@ export const channels: Channel[] = [
     // the broadcast's own rating. Media Masons produced seasons 1-4 of Cooku
     // with Comali and the Super Singer franchise is one of its properties.
     note: 'Both are Media Masons productions; I worked production-side there as an intern. The rating is the broadcast\u2019s, not mine.',
+    screenNote: 'I interned production-side. The rating is the show\u2019s.',
   },
 ];
