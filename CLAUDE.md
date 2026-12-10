@@ -26,10 +26,12 @@ To check before committing, search the source for `\u2014`, `\u2013` and
 
 ## Figures
 
-Every number shown on the site must be one a signed-out visitor can verify.
-No estimates, no private analytics, nothing from a dashboard only Aakansha can
-see. `src/data/channels.ts` records what was read, from where, and on what date;
-keep that comment current when the numbers change.
+Prefer numbers a signed-out visitor can verify, which is what most of the site
+shows. A figure that can only come from an account’s own analytics is allowed,
+but the copy must say where it came from, so a reader is never misled about what
+kind of number they are looking at. No estimates and no guesses either way.
+`src/data/channels.ts` records what was read, from where, and on what date; keep
+that comment current when the numbers change.
 
 Where a figure belongs to a show, a client or an employer rather than to
 Aakansha, the copy must say so plainly. A production credit is not a claim on

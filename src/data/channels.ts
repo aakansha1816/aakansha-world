@@ -1,14 +1,20 @@
 /**
- * Figures read off each public source on 10 December 2026, signed out: the
- * numbers any visitor can see, not private Insights or channel analytics.
+ * Figures behind the phone in the Works section.
  *
- * To refresh: open each `url` while signed out, read the figures, update
- * `checked`. If a number cannot be seen without signing in, it does not belong
- * in this file.
+ * Most were read off each public source on 10 December 2026 while signed out:
+ * the numbers any visitor can check for themselves. One is not. The Wendi AI
+ * post's impression count comes from that page's own analytics, which only an
+ * admin can see, and the panel says so on its face.
  *
- * Where a figure belongs to a show or a client rather than to Aakansha, the
- * panel's `note` says so in as many words. Audience numbers for a production
- * credit are the production's, never the individual's.
+ * Two rules hold for anything added here:
+ *
+ * 1. A figure that cannot be verified signed out must be labelled with where
+ *    it came from, in the `note`, in words a reader will understand.
+ * 2. Where a figure belongs to a show, a client or an employer rather than to
+ *    Aakansha, the `note` says that too. A credit on a piece of work is not a
+ *    claim on the audience that work reached.
+ *
+ * To refresh: open each `url`, read the figures, update `checked`.
  */
 
 export const checked = 'December 2026';
@@ -36,7 +42,7 @@ export const channels: Channel[] = [
     id: 'instagram',
     platform: 'Instagram',
     display: '@ashokraja.choreographer',
-    context: 'Choreographer · Chennai',
+    context: 'Choreographer \u00b7 Chennai',
     url: 'https://www.instagram.com/ashokraja.choreographer/',
     headline: { value: '3M', label: 'views, best reel' },
     metrics: [{ value: '19.8K', label: 'followers' }],
@@ -52,10 +58,23 @@ export const channels: Channel[] = [
     note: 'Four reels past a million views against a 19.8K following.',
   },
   {
+    id: 'linkedin',
+    platform: 'LinkedIn',
+    display: 'Wendi AI',
+    context: 'AI HR helpline \u00b7 LinkedIn and TikTok',
+    url: 'https://www.linkedin.com/posts/iamwendi_nearly-1400-people-get-fired-every-single-activity-7381675167237873664--hqX',
+    headline: { value: '~300K', label: 'impressions, one post' },
+    metrics: [
+      { value: 'Copy + design', label: 'my work on it' },
+      { value: 'LinkedIn + TikTok', label: 'accounts handled' },
+    ],
+    note: 'I wrote and designed this post for Wendi AI, whose LinkedIn and TikTok I ran alongside my manager. The impression count is the page\u2019s own analytics figure, not a public one.',
+  },
+  {
     id: 'youtube',
     platform: 'YouTube',
     display: 'Oru Kalavaani 2 Komali',
-    context: 'Media Masons Talkies · Tamil web series',
+    context: 'Media Masons Talkies \u00b7 Tamil web series',
     url: 'https://www.youtube.com/@mediamasonstalkies',
     headline: { value: '217K', label: 'views, episode one' },
     metrics: [
@@ -77,8 +96,8 @@ export const channels: Channel[] = [
   {
     id: 'television',
     platform: 'Television',
-    display: 'Cooku with Comali · Super Singer',
-    context: 'Media Masons · Chennai',
+    display: 'Cooku with Comali \u00b7 Super Singer',
+    context: 'Media Masons \u00b7 Chennai',
     url: 'https://en.wikipedia.org/wiki/Cooku_with_Comali',
     headline: { value: '6.58M', label: 'impressions, CwC S2 finale' },
     metrics: [
@@ -89,18 +108,5 @@ export const channels: Channel[] = [
     // the broadcast's own rating. Media Masons produced seasons 1-4 of Cooku
     // with Comali and the Super Singer franchise is one of its properties.
     note: 'Both are Media Masons productions; I worked production-side there as an intern. The rating is the broadcast\u2019s, not mine.',
-  },
-  {
-    id: 'linkedin',
-    platform: 'LinkedIn',
-    display: 'Aakansha Babu',
-    context: 'Marketing · Liverpool',
-    url: 'https://www.linkedin.com/in/aakansha-babu-39b37a24a',
-    headline: { value: '1K', label: 'followers' },
-    metrics: [
-      { value: '500+', label: 'connections' },
-      { value: 'Liverpool', label: 'based in' },
-    ],
-    note: 'Marketing graduate, University of Liverpool.',
   },
 ];
