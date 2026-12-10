@@ -8,13 +8,13 @@ excerpt: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Why th
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. For decades, the marketing industry has drawn a hard line between "creatives" and "analysts." One side dreams up the big ideas; the other crunches the numbers. But the most effective marketers today live in both worlds.
 
-Data doesn't kill creativity — it sharpens it. When you know *exactly* who you're talking to, what they care about, and when they're listening, your creative work becomes a scalpel instead of a sledgehammer.
+Data doesn't kill creativity: it sharpens it. When you know *exactly* who you're talking to, what they care about, and when they're listening, your creative work becomes a scalpel instead of a sledgehammer.
 
 ## Where Data Meets the Brief
 
 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
-The magic happens in the brief. A data-informed brief doesn't constrain creativity — it gives it guardrails that actually help. Consider:
+The magic happens in the brief. A data-informed brief doesn't constrain creativity: it gives it guardrails that actually help. Consider:
 
 - **Audience segmentation** reveals which emotional levers to pull
 - **Behavioural data** shows the optimal format and channel
@@ -30,4 +30,4 @@ Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium dolor
 
 ## Building a Hybrid Practice
 
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. To build a truly hybrid practice, teams need shared language, shared tools, and shared goals. When the analyst and the copywriter sit at the same table, campaigns get better — measurably and memorably.
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. To build a truly hybrid practice, teams need shared language, shared tools, and shared goals. When the analyst and the copywriter sit at the same table, campaigns get better, measurably and memorably.

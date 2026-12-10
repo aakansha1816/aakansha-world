@@ -8,9 +8,9 @@ writing a number you cannot evidence.
 
 ---
 title: "What the project was called"
-org: "Who it was for — employer or client"
+org: "Who it was for: employer or client"
 role: "What you actually did on it"
-period: "Mar 2025 – Nov 2025"
+period: "Mar 2025 to Nov 2025"
 summary: "One or two sentences for the list. Plain description of the work."
 tags: ["Social", "Content Strategy"]
 result: "Optional. A real, checkable outcome."

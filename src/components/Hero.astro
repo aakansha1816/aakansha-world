@@ -9,7 +9,7 @@ import { withBase } from '../lib/url';
 // Each letter is its own inline-block so the hover script can move it alone.
 const letters = (word: string) => [...word];
 
-// Revealed inside the torch. One word each — the pool of light is only so wide,
+// Revealed inside the torch. One word each: the pool of light is only so wide,
 // and half a phrase reads as a bug rather than a joke. Three fit at every width,
 // so none of them is dropped on a phone. Emoticons are kept to plain ASCII: a
 // kaomoji built from ツ or ಠ has no glyph in either face and would silently fall
@@ -161,7 +161,7 @@ const quirks = [
     let vx = 0;
     let vy = 0;
 
-    const SPEED = 2.6; // px per frame, held constant — no gravity, no damping
+    const SPEED = 2.6; // px per frame, held constant: no gravity, no damping
     const MIN_AXIS = 0.28; // keep the heading off the horizontal and vertical
 
     // A phone gets a proportionally smaller pool than its narrow width would
@@ -261,7 +261,7 @@ const quirks = [
         by += vy;
       } else {
         // Nobody is driving: the old screensaver. One speed, straight lines,
-        // and a clean reflection off each wall — no gravity, nothing lost on
+        // and a clean reflection off each wall: no gravity, nothing lost on
         // impact, so it tracks the same diagonals forever.
         //
         // Normalising every frame also absorbs the hand-off: whatever velocity

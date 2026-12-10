@@ -1,5 +1,5 @@
 /**
- * Figures read off each public source on 10 December 2026, signed out — the
+ * Figures read off each public source on 10 December 2026, signed out: the
  * numbers any visitor can see, not private Insights or channel analytics.
  *
  * To refresh: open each `url` while signed out, read the figures, update

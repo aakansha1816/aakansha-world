@@ -1,7 +1,7 @@
 ---
 import { withBase } from '../lib/url';
 // Hand-traced outline of Aakansha in the graduation photo, in that photo's own
-// pixel coordinates (1200 x 1599). [x, y, corner?] — corner points stay sharp
+// pixel coordinates (1200 x 1599). [x, y, corner?]; corner points stay sharp
 // (mortarboard, bottom edge); everything else is smoothed into a curve.
 const outlinePoints: [number, number, boolean?][] = [
   [652, 1029, true], [796, 1029, true],
@@ -132,7 +132,7 @@ const skills = [
         <div
           class={`skill-item flex items-center gap-2 opacity-0 ${skill.left ? 'flex-row-reverse text-right md:text-left' : ''}`}
         >
-          <!-- Arrow SVG — the tail sits on the photo side and the head points out
+          <!-- Arrow SVG: the tail sits on the photo side and the head points out
                at the label. -->
           <svg
             class={`arrow-svg h-5 w-7 shrink-0 md:h-8 md:w-12 xl:h-9 xl:w-14 ${skill.left ? 'scale-x-[-1]' : ''}`}

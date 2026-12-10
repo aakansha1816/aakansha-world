@@ -1,7 +1,7 @@
 /**
  * Pages of the Works magazine.
  *
- * Everything here is a SAMPLE layout — a demonstration of how a spread looks,
+ * Everything here is a SAMPLE layout: a demonstration of how a spread looks,
  * not a record of work done for a client. Each page carries a visible "sample"
  * marker for that reason. As real pieces arrive, replace a page's content and
  * drop its `sample: true`; the marker disappears with it.
@@ -44,7 +44,7 @@ export const pages: Page[] = [
     sample: true,
     eyebrow: 'Brand identity',
     heading: 'A mark, and the room it needs.',
-    body: 'A sample spread. Identity work sits here — the lockup, its clear space, and the one or two lines explaining what the mark is doing and why it was drawn that way.',
+    body: 'A sample spread. Identity work sits here: the lockup, its clear space, and the one or two lines explaining what the mark is doing and why it was drawn that way.',
   },
   {
     kind: 'palette',

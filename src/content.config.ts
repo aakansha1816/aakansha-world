@@ -12,7 +12,7 @@ const blogs = defineCollection({
 
 // A case study describes work that was actually done, so the required fields
 // are the ones that make a claim checkable: who it was for, when, and what the
-// role was. `result` is deliberately optional — a project with no number
+// role was. `result` is deliberately optional: a project with no number
 // attached to it is normal, and an empty field is better than an invented one.
 const works = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/works' }),

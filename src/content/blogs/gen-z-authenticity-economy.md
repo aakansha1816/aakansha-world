@@ -6,9 +6,9 @@ excerpt: "Ut enim ad minima veniam, quis nostrum exercitationem. How the next ge
 
 ## A New Standard for Trust
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Gen Z didn't just grow up with the internet — they grew up *on* it. They've been marketed to since birth, and as a result, they've developed the most finely tuned authenticity radar of any generation.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Gen Z didn't just grow up with the internet: they grew up *on* it. They've been marketed to since birth, and as a result, they've developed the most finely tuned authenticity radar of any generation.
 
-For brands, this is both a challenge and an opportunity. The playbook that worked for millennials — aspirational imagery, polished messaging, influencer partnerships — doesn't land the same way. Gen Z wants to see the seams.
+For brands, this is both a challenge and an opportunity. The playbook that worked for millennials (aspirational imagery, polished messaging, influencer partnerships) doesn't land the same way. Gen Z wants to see the seams.
 
 ## What Authenticity Actually Means
 
@@ -20,12 +20,12 @@ Authenticity isn't about being unpolished. It's about being **honest**, **transp
 
 - **Behind-the-scenes content** that shows real people and real processes
 - **Admitting mistakes** publicly rather than hiding behind PR statements
-- **Employee advocacy** — what your own team says about you matters more than any ad
-- **Community participation** — showing up in conversations, not just broadcasting
+- **Employee advocacy**: what your own team says about you matters more than any ad
+- **Community participation**: showing up in conversations, not just broadcasting
 
 ## The Creator Economy Connection
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. The rise of the creator economy is inseparable from the authenticity economy. Gen Z trusts creators because they feel like peers, not pitchmen. Brands that partner with creators authentically — giving them real creative control — win. Those that hand them a script lose.
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. The rise of the creator economy is inseparable from the authenticity economy. Gen Z trusts creators because they feel like peers, not pitchmen. Brands that partner with creators authentically, giving them real creative control, win. Those that hand them a script lose.
 
 ## Implications for Brand Strategy
 
