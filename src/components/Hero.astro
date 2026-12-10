@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // Spotlight hero. Two identical copies of the name stack sit exactly on top of
 // each other: the lower one is outline only on paper, the upper one is solid
 // paper type on a field of ink, carrying a handful of asides with it. The upper
@@ -120,7 +121,7 @@ const quirks = [
     class="relative z-40 mt-auto flex gap-8 px-6 pb-10 opacity-0 md:px-10 lg:px-16"
   >
     <a
-      href="https://linkedin.com"
+      href="https://www.linkedin.com/in/aakansha-babu-39b37a24a"
       target="_blank"
       rel="noopener noreferrer"
       class="text-xs font-medium tracking-[0.25em] text-ink uppercase hover:opacity-100"
@@ -128,7 +129,8 @@ const quirks = [
       LINKEDIN.
     </a>
     <a
-      href="#"
+      href={withBase('/aakansha-babu-resume.pdf')}
+      download="Aakansha Babu Resume.pdf"
       class="text-xs font-medium tracking-[0.25em] text-ink uppercase hover:opacity-100"
     >
       RESUME

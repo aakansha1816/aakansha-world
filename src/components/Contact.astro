@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 
 ---
 
@@ -87,7 +88,7 @@
 
     <div class="flex gap-8">
       <a
-        href="https://linkedin.com"
+        href="https://www.linkedin.com/in/aakansha-babu-39b37a24a"
         target="_blank"
         rel="noopener noreferrer"
         class="text-[10px] font-medium tracking-[0.25em] text-coffee uppercase transition-colors hover:text-ink hover:opacity-100 md:text-xs"
@@ -95,13 +96,14 @@
         LinkedIn
       </a>
       <a
-        href="mailto:hello@example.com"
+        href="mailto:aakansha1816@gmail.com"
         class="text-[10px] font-medium tracking-[0.25em] text-coffee uppercase transition-colors hover:text-ink hover:opacity-100 md:text-xs"
       >
         Email
       </a>
       <a
-        href="#"
+        href={withBase('/aakansha-babu-resume.pdf')}
+        download="Aakansha Babu Resume.pdf"
         class="text-[10px] font-medium tracking-[0.25em] text-coffee uppercase transition-colors hover:text-ink hover:opacity-100 md:text-xs"
       >
         Resume
